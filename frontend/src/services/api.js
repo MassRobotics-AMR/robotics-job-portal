@@ -59,4 +59,20 @@ export const resumeApi = {
   getDownloadUrl: (candidateId) => `${settings.API_BASE_URL}/resumes/${candidateId}/download`,
 };
 
+// Batch Upload API
+export const batchApi = {
+  verifyPassword: (password) => api.post('/batch/verify-password', { password }),
+  uploadResumes: (files, positionType, password) => {
+    const formData = new FormData();
+    files.forEach((file) => {
+      formData.append('resumes', file);
+    });
+    formData.append('positionType', positionType);
+    formData.append('password', password);
+    return api.post('/batch/upload', formData, {
+      headers: { 'Content-Type': 'multipart/form-data' },
+    });
+  },
+};
+
 export default api;

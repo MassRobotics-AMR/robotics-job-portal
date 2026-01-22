@@ -7,6 +7,7 @@ const authRoutes = require('./routes/auth');
 const candidateRoutes = require('./routes/candidates');
 const companyRoutes = require('./routes/companies');
 const resumeRoutes = require('./routes/resumes');
+const batchRoutes = require('./routes/batch');
 
 const app = express();
 const PORT = process.env.PORT || 3001;
@@ -27,6 +28,7 @@ app.use('/api/auth', authRoutes);
 app.use('/api/candidates', candidateRoutes);
 app.use('/api/companies', companyRoutes);
 app.use('/api/resumes', resumeRoutes);
+app.use('/api/batch', batchRoutes);
 
 // Health check
 app.get('/api/health', (req, res) => {

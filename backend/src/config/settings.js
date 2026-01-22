@@ -2,6 +2,9 @@ module.exports = {
   // Candidate preferences
   MAX_PREFERRED_COMPANIES: 5,
 
+  // Batch upload
+  BATCH_UPLOAD_PASSWORD: process.env.BATCH_UPLOAD_PASSWORD || 'batchupload123',
+
   // Pagination
   RESULTS_PER_PAGE: 10,
 

@@ -55,14 +55,25 @@ const searchCandidates = async (req, res) => {
     }
 
     if (workMode) {
-      where.workMode = workMode;
+      // Include candidates with the specified workMode OR null (batch uploads match any)
+      where.OR = [
+        ...(where.OR || []),
+        { workMode: workMode },
+        { workMode: null },
+      ];
     }
 
     if (preferredLocation) {
-      where.preferredLocation = {
-        contains: preferredLocation,
-        mode: 'insensitive',
-      };
+      // Include candidates with matching location OR null (batch uploads match any)
+      where.AND = [
+        ...(where.AND || []),
+        {
+          OR: [
+            { preferredLocation: { contains: preferredLocation, mode: 'insensitive' } },
+            { preferredLocation: null },
+          ],
+        },
+      ];
     }
 
     if (fromDate) {
